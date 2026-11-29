@@ -1,4 +1,4 @@
-{ lib, pkgs, options, settings, ... }:
+{ config, lib, pkgs, options, settings, ... }:
 let
   user = settings.username;
 
@@ -97,6 +97,16 @@ in {
 
   # Standalone graphical login straight into Hyprland.
   services.displayManager.defaultSession = "hyprland";
+  # Only the plain Hyprland session. The Hyprland package also ships
+  # "Hyprland (uwsm-managed)", but UWSM isn't set up here (its user units are
+  # missing, so that session dies right after login), and with the session
+  # button hidden SilentSDDM always starts the first session in the list.
+  services.displayManager.sessionPackages = lib.mkForce [
+    (pkgs.runCommand "hyprland-session" { passthru.providedSessions = [ "hyprland" ]; } ''
+      mkdir -p $out/share/wayland-sessions
+      cp ${config.programs.hyprland.package}/share/wayland-sessions/hyprland.desktop $out/share/wayland-sessions/
+    '')
+  ];
   # The login screen runs on X11: under weston (kiosk shell) the pointer can
   # be invisible on some laptops. Hyprland itself still starts on Wayland.
   services.xserver.enable = true;
