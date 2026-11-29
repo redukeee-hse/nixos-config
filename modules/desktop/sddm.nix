@@ -1,4 +1,4 @@
-{ pkgs, settings, ... }:
+{ lib, pkgs, options, settings, ... }:
 let
   user = settings.username;
 
@@ -9,51 +9,51 @@ let
   cursorSize = 24;
   cursorPath = "${pkgs.bibata-cursors}/share/icons";
 
-  # The same planet frames the Plymouth boot splash plays (boot.nix).
-  planetTheme = pkgs.adi1090x-plymouth-themes.override {
-    selected_themes = [ "dark_planet" ];
+  # The current wallpaper, copied here by sync-sddm-theme.sh on every
+  # wallpaper change (the greeter can't read the user's home).
+  stateDir = "/var/lib/nixos-sddm";
+
+  # SilentSDDM (flake input silent-sddm) with the wallpaper as one of its
+  # backgrounds: a link resolved at login, so a new wallpaper needs no rebuild.
+  silent = options.programs.silentSDDM.package.default.overrideAttrs (old: {
+    installPhase = old.installPhase + ''
+      ln -s ${stateDir}/background.jpg $out/share/sddm/themes/silent/backgrounds/wallpaper.jpg
+    '';
+  });
+in {
+  # Login screen: SilentSDDM, the white "glass" preset over the wallpaper.
+  # A clock first; any key or click brings up the avatar and password.
+  programs.silentSDDM = {
+    enable = true;
+    package = silent;
+    theme = "default";
+    settings = {
+      "LockScreen" = {
+        background = "wallpaper.jpg";
+        blur = 48;
+        brightness = -0.1;
+      };
+      "LoginScreen" = {
+        background = "wallpaper.jpg";
+        blur = 24;
+        brightness = -0.15;
+      };
+    };
   };
 
-  planetPython = pkgs.python3.withPackages (ps: [ ps.pillow ]);
-
-  theme = pkgs.runCommand "nixos-sddm-theme" { } ''
-    themeDir="$out/share/sddm/themes/nixos"
-    mkdir -p "$themeDir"
-    substitute ${./sddm-theme/Main.qml} "$themeDir/Main.qml" \
-      --replace-fail "@defaultUser@" ${user}
-    cp ${./sddm-theme/metadata.desktop} "$themeDir/metadata.desktop"
-    # The boot frames are opaque black; give them alpha for the starfield.
-    ${planetPython}/bin/python3 ${./sddm-theme/planet-alpha.py} \
-      ${planetTheme}/share/plymouth/themes/dark_planet "$themeDir/planet"
-    # Montserrat and EB Garamond ship with the theme only; the desktop keeps Inter.
-    mkdir -p "$themeDir/fonts"
-    for weight in Light Medium SemiBold; do
-      cp ${pkgs.montserrat}/share/fonts/ttf/Montserrat-$weight.ttf "$themeDir/fonts/"
-    done
-    cp ${pkgs.eb-garamond}/share/fonts/truetype/EBGaramond12-{Regular,Italic}.ttf "$themeDir/fonts/"
-    ln -s /var/lib/nixos-sddm/background.jpg "$themeDir/background.jpg"
-    ln -s /var/lib/nixos-sddm/theme.conf "$themeDir/theme.conf"
-  '';
-in {
-  environment.systemPackages = [ theme ];
-
   systemd.tmpfiles.rules = [
-    "d /var/lib/nixos-sddm 0755 ${user} users -"
+    "d ${stateDir} 0755 ${user} users -"
   ];
 
+  # A background for the very first login, before sync-sddm-theme.sh has run.
   system.activationScripts.initializeNixOSSddmTheme = {
     deps = [ "users" ];
     text = ''
-      install -d -m 0755 -o ${user} -g users /var/lib/nixos-sddm
-      if [[ ! -e /var/lib/nixos-sddm/background.jpg ]]; then
+      install -d -m 0755 -o ${user} -g users ${stateDir}
+      if [[ ! -e ${stateDir}/background.jpg ]]; then
         install -m 0644 -o ${user} -g users \
           ${./assets/login-background.jpg} \
-          /var/lib/nixos-sddm/background.jpg
-      fi
-      if [[ ! -e /var/lib/nixos-sddm/theme.conf ]]; then
-        install -m 0644 -o ${user} -g users \
-          ${./sddm-theme/theme.conf} \
-          /var/lib/nixos-sddm/theme.conf
+          ${stateDir}/background.jpg
       fi
     '';
   };
@@ -71,25 +71,26 @@ in {
   # property, but the kernel keeps it until reboot, through replugging and
   # into the session, so the greeter's X server sets it once per login screen.
   services.xserver.displayManager.setupCommands = ''
-    for out in $(${pkgs.xorg.xrandr}/bin/xrandr --prop | ${pkgs.gawk}/bin/awk '
+    for out in $(${pkgs.xrandr}/bin/xrandr --prop | ${pkgs.gawk}/bin/awk '
       /^[^ \t]/ { o = $1 } /Broadcast RGB:/ && o !~ /^eDP/ { print o }'); do
-      ${pkgs.xorg.xrandr}/bin/xrandr --output "$out" --set "Broadcast RGB" "Full" || true
+      ${pkgs.xrandr}/bin/xrandr --output "$out" --set "Broadcast RGB" "Full" || true
     done
   '';
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = false;
-    theme = "nixos";
-    extraPackages = [ theme ];
     settings.Users.HideUsers = "root";
-    # A stable /run/current-system URL can reuse stale QML compiled before
-    # a rebuild: Nix store files also share a normalized modification time.
-    settings.Theme.ThemeDir = "${theme}/share/sddm/themes";
-    settings.General.GreeterEnvironment = builtins.concatStringsSep "," [
+    # The silentSDDM module sets this too (its QML imports and the virtual
+    # keyboard); both lists are merged here.
+    settings.General.GreeterEnvironment = lib.mkForce (builtins.concatStringsSep "," [
+      "QML2_IMPORT_PATH=${silent}/share/sddm/themes/silent/components/"
+      "QT_IM_MODULE=qtvirtualkeyboard"
+      # A stable /run/current-system URL can reuse stale QML compiled before
+      # a rebuild: Nix store files also share a normalized modification time.
       "QML_DISABLE_DISK_CACHE=1"
       "XCURSOR_PATH=${cursorPath}"
       "XCURSOR_THEME=${cursorTheme}"
       "XCURSOR_SIZE=${toString cursorSize}"
-    ];
+    ]);
   };
 }

@@ -3,7 +3,6 @@
 import Quickshell
 
 ShellRoot {
-    SessionIntro {}
     Notifications {}
     Tray {}
     Dock {}

@@ -13,8 +13,7 @@
     inter
     # Icon font for the Quickshell surfaces (Hub, OSD, notifications).
     material-symbols
-    # Orbit typefaces: the login theme bundles them, the lock screen
-    # (hyprlock) and the Hub need them installed.
+    # Orbit typefaces for the lock screen (hyprlock).
     montserrat
     eb-garamond
     nerd-fonts.jetbrains-mono

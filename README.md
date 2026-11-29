@@ -4,10 +4,10 @@
 
 # reduke
 
-**одна тёмная планета** &middot; *from the power button to the desktop in one motion.*
+**одна тёмная планета** &middot; *a quiet boot, a minimal login, a desktop coloured by its wallpaper.*
 
-NixOS и Hyprland, собранные как одна система: загрузка, вход и рабочий стол — один непрерывный кадр.<br />
-NixOS and Hyprland built as one system: boot, login and desktop are a single continuous shot.
+NixOS и Hyprland, собранные как одна система: тихая загрузка, минималистичный вход и рабочий стол в цветах обоев.<br />
+NixOS and Hyprland built as one system: a quiet boot, a minimal login and a desktop in the colours of its wallpaper.
 
 [![NixOS 26.05](https://img.shields.io/badge/NixOS-26.05-0d0d0d?style=for-the-badge&logo=nixos&logoColor=white)](#where-things-are)
 [![Hyprland](https://img.shields.io/badge/Hyprland-0.55-0d0d0d?style=for-the-badge&logoColor=white)](#the-desktop)
@@ -27,8 +27,6 @@ NixOS and Hyprland built as one system: boot, login and desktop are a single con
 
 <br />
 
-<img src="docs/screenshots/journey.gif" width="100%" alt="The whole start in one shot: a black planet with gold veins turns on a black screen during boot, drifts right into a starfield with two orbits while the login screen fades in around it, returns to the centre after the password, and a circle with a gold ring opens from it to reveal the desktop." />
-
 <a id="showroom"></a>
 
 ## Showroom
@@ -36,12 +34,12 @@ NixOS and Hyprland built as one system: boot, login and desktop are a single con
 <table>
   <tr>
     <td width="33%">
-      <a href="docs/screenshots/boot.png"><img src="docs/screenshots/boot.png" width="100%" alt="Boot splash: the dark planet alone in the middle of a black screen." /></a>
-      <br /><sub><b>Загрузка · Boot.</b> Plymouth, dark planet.</sub>
+      <img src="https://raw.githubusercontent.com/adi1090x/files/master/plymouth-themes/previews/72.gif" width="100%" alt="Boot splash: a thin white ring spinning in the middle of a black screen." />
+      <br /><sub><b>Загрузка · Boot.</b> Plymouth, spinner_alt.</sub>
     </td>
     <td width="33%">
-      <a href="docs/screenshots/login.png"><img src="docs/screenshots/login.png" width="100%" alt="Login screen: a large thin clock with superscript minutes, a serif date, the planet with two gold satellites on its orbits, a name card with a password line and mono telemetry." /></a>
-      <br /><sub><b>Вход · Login.</b> Orbit: часы, имя, телеметрия.</sub>
+      <a href="docs/screenshots/login.png"><img src="docs/screenshots/login.png" width="100%" alt="Login screen: the wallpaper blurred, a round avatar, the user name and a glass password field; session, language, keyboard and power at the bottom." /></a>
+      <br /><sub><b>Вход · Login.</b> SilentSDDM поверх обоев.</sub>
     </td>
     <td width="33%">
       <a href="docs/screenshots/wallpaper.jpg"><img src="docs/screenshots/wallpaper.jpg" width="100%" alt="A clean desktop with a blue black hole wallpaper and the slim top bar." /></a>
@@ -61,7 +59,7 @@ NixOS and Hyprland built as one system: boot, login and desktop are a single con
   </tr>
 </table>
 
-<div align="center"><sub>Загрузка и вход отрендерены из самих тем, остальное — живые скриншоты.<br />Boot and login are rendered from the themes; the rest are live screenshots.</sub></div>
+<div align="center"><sub>Загрузка — превью темы, вход — тестовый режим SDDM, остальное — живые скриншоты.<br />Boot is the theme's preview, login is SDDM's test mode; the rest are live screenshots.</sub></div>
 
 ---
 
@@ -73,7 +71,7 @@ NixOS and Hyprland built as one system: boot, login and desktop are a single con
 
 Это не набор dotfiles. Это система, которую видно целиком с первой секунды.
 
-Нажимаете кнопку — на чёрном экране поворачивается тёмная планета с золотыми прожилками. Экран входа начинается с того же кадра: та же планета, того же размера, на том же месте. Она уходит вправо, вокруг загораются звёзды и две орбиты, проявляются часы и ваше имя. После пароля планета возвращается в центр, и из неё раскрывается рабочий стол.
+Нажимаете кнопку — на чёрном экране только тонкое белое кольцо, никаких строк лога. Экран входа показывает часы на размытых обоях, по любой клавише — аватар и поле пароля. Обои там те же, что на рабочем столе.
 
 Дальше всё подстраивается под обои: Hyprland, Waybar, уведомления, терминал и приложения берут цвета с текущей картинки. Своя панель настроек, светлая и тёмная тема, тихая загрузка. Ставится несколькими командами, обновляется одной.
 
@@ -81,9 +79,8 @@ NixOS and Hyprland built as one system: boot, login and desktop are a single con
 
 | | Что происходит |
 | --- | --- |
-| **Загрузка** | Plymouth показывает `dark_planet` с фиксированным масштабом 2x вместо строк лога. |
-| **Вход** | SDDM-тема Orbit начинает с того же кадра. Звёзды, падающие звёзды, две орбиты со спутниками, огромное `COSMOS` на фоне. Крупные часы с минутами в верхнем индексе, дата антиквой, карточка с именем и строкой пароля, моноширинная телеметрия. |
-| **Переход** | Quickshell подхватывает картинку, которой закончился вход: планета на чёрном. Из неё раскрывается круг с золотым кольцом и открывает рабочий стол. Один раз за вход. |
+| **Загрузка** | Plymouth показывает `spinner_alt` (тонкое кольцо) с фиксированным масштабом 2x вместо строк лога. |
+| **Вход** | [SilentSDDM](https://github.com/uiriansan/SilentSDDM): часы на размытых текущих обоях, по клавише — аватар, имя и поле пароля, внизу сессия, раскладка, экранная клавиатура и питание. Обои обновляются при каждой смене, без пересборки. |
 
 <a id="the-desktop"></a>
 
@@ -103,7 +100,7 @@ NixOS and Hyprland built as one system: boot, login and desktop are a single con
 - **Hub** (`Super+,` или `Super+I`): система, оформление, экран, звук, сеть, Bluetooth, питание с лимитом заряда, диски, приложения по умолчанию, шпаргалка клавиш. В «Оформлении» можно вернуть прежние варианты уведомлений, блокировки и смены обоев.
 - **Фоновые приложения** (`Super+T`): карточка со всеми приложениями из трея, у каждого иконка и название; клик открывает приложение, меню и подменю раскрываются прямо в карточке, есть управление с клавиатуры.
 - **Уведомления в оболочке**: карточки с кнопками, центр с группами по приложениям и «Не беспокоить», индикаторы громкости и яркости внизу экрана. SwayNC остаётся запасным вариантом.
-- **Блокировка в стиле экрана входа**: та же планета, часы и карточка с именем.
+- **Блокировка в стиле Orbit**: тёмная планета с орбитами, крупные часы и карточка с именем.
 - **Терминал kitty с fish**: подсказки по истории, подсветка, `eza`, `bat`, `fzf`, `zoxide`, `yazi` (`y`), `lazygit` (`lg`), `btop`.
 - **Захват экрана** (`Super+Shift+S`): область, окно, экран, разметка, пипетка, распознавание текста, QR, запись экрана. **История буфера** (`Super+C`). **Голосовой ввод** офлайн (`Super+Alt+D`).
 - **Батарея**: лимит заряда без sudo, предупреждения на 25% и 10%. **Игры и виртуалки**: GameMode, gamescope, MangoHud, virt-manager.
@@ -260,7 +257,7 @@ NixOS 26.05, `x86_64-linux`, flake-выход `nixosConfigurations.example`.
 | `hosts/example/` | Общая конфигурация хоста |
 | `modules/system/` | Nix, загрузчик и Plymouth, сеть и VPN-клиенты, локаль, пользователь, команды `update` и `rebuild` |
 | `modules/hardware/` | Звук (PipeWire), Bluetooth, питание, прошивки, звук Huawei MateBook |
-| `modules/desktop/` | Hyprland, SDDM с темой Orbit, шрифты |
+| `modules/desktop/` | Hyprland, SDDM с темой SilentSDDM, шрифты |
 | `modules/services/` | Docker, nginx, PostgreSQL, Happ, Redis и Kafka, стек наблюдаемости |
 | `home/example/` | Home Manager: Hyprland, Waybar, Quickshell, eww, rofi, SwayNC, скрипты, приложения по умолчанию |
 | `packages/` | Свои рецепты: Claude, ChatGPT, Happ, Postman, Jaeger, Go-инструменты |
@@ -281,7 +278,7 @@ NixOS 26.05, `x86_64-linux`, flake-выход `nixosConfigurations.example`.
 
 Not a pile of dotfiles. A system you see whole from the first second.
 
-Press the power button and a dark planet with gold veins turns on a black screen. The login screen starts on that same frame: the same planet, the same size, the same place. It drifts right, stars and two orbits light up around it, the clock and your name fade in. After the password the planet returns to the centre and the desktop opens out of it.
+Press the power button and a thin white ring spins on black, no log lines. The login screen shows a clock on the blurred wallpaper; any key brings up the avatar and the password field. It is the same wallpaper as on the desktop.
 
 From there everything follows the wallpaper: Hyprland, Waybar, notifications, the terminal and apps take their colors from the current picture. Its own settings panel, light and dark modes, a quiet boot. Installs with a few commands, updates with one.
 
@@ -289,9 +286,8 @@ From there everything follows the wallpaper: Hyprland, Waybar, notifications, th
 
 | | What happens |
 | --- | --- |
-| **Boot** | Plymouth plays `dark_planet` at a fixed 2x scale instead of log lines. |
-| **Login** | The Orbit SDDM theme starts on the same frame. Stars, shooting stars, two orbits with satellites, a huge ghosted `COSMOS`. A large clock with superscript minutes, a serif date, a name card with the password line, mono telemetry. |
-| **Reveal** | Quickshell picks up the picture the login ends on, the planet on black. A circle with a gold ring opens from it and uncovers the desktop. Once per login. |
+| **Boot** | Plymouth plays `spinner_alt` (a thin ring) at a fixed 2x scale instead of log lines. |
+| **Login** | [SilentSDDM](https://github.com/uiriansan/SilentSDDM): a clock on the blurred current wallpaper; a key brings up the avatar, the name and the password field, with session, layout, on-screen keyboard and power at the bottom. The wallpaper follows every change, no rebuild needed. |
 
 ### The desktop
 
@@ -309,7 +305,7 @@ From there everything follows the wallpaper: Hyprland, Waybar, notifications, th
 - **Hub** (`Super+,` or `Super+I`): system, appearance, display, sound, network, Bluetooth, power with a charge limit, storage, default apps, a keys cheat sheet. Appearance switches notifications, the lock screen and wallpaper transitions back to the previous versions.
 - **Background apps** (`Super+T`): a card with every tray app, each with its icon and name; a click opens the app, its menu and submenus unfold inside the card, keyboard navigation included.
 - **Notifications in the shell**: cards with actions, a centre grouped by app with Do Not Disturb, volume and brightness indicators at the bottom. SwayNC stays as a fallback.
-- **Lock screen in the login style**: the same planet, clock and name card.
+- **Lock screen in the Orbit style**: the dark planet with its orbits, a large clock and a name card.
 - **kitty with fish**: history suggestions, highlighting, `eza`, `bat`, `fzf`, `zoxide`, `yazi` (`y`), `lazygit` (`lg`), `btop`.
 - **Capture** (`Super+Shift+S`): area, window, screen, annotation, colour picker, OCR, QR, screen recording. **Clipboard history** (`Super+C`). Offline **dictation** (`Super+Alt+D`).
 - **Battery**: a charge limit without sudo, alerts at 25% and 10%. **Games and VMs**: GameMode, gamescope, MangoHud, virt-manager.
@@ -468,7 +464,7 @@ NixOS 26.05, `x86_64-linux`, flake output `nixosConfigurations.example`.
 | `hosts/example/` | The shared host configuration |
 | `modules/system/` | Nix, bootloader and Plymouth, networking and VPN clients, locale, the user account, the `update`/`rebuild` commands |
 | `modules/hardware/` | Sound (PipeWire), Bluetooth, power management, firmware, Huawei MateBook audio |
-| `modules/desktop/` | Hyprland, SDDM with the Orbit theme, fonts |
+| `modules/desktop/` | Hyprland, SDDM with the SilentSDDM theme, fonts |
 | `modules/services/` | Docker, nginx, PostgreSQL, Happ, Redis and Kafka, the observability stack |
 | `home/example/` | Home Manager: Hyprland, Waybar, Quickshell, eww, rofi, SwayNC, scripts, default apps |
 | `packages/` | Own recipes: Claude, ChatGPT, Happ, Postman, Jaeger, Go tools |
@@ -481,4 +477,4 @@ A plain `nixos-rebuild --flake .#example` can't see `local/` because Git ignores
 
 ## Credits · Благодарности
 
-The planet frames are [dark_planet](https://github.com/adi1090x/plymouth-themes) by Aditya Shakya (adi1090x). The notification cards follow [rosa](https://github.com/fedyaqq34356/rosa). The settings panel and power menu are adapted from [43PR/dotfiles](https://github.com/43PR/dotfiles) (MIT). The way this page presents the system owes a lot to [Ryoku](https://github.com/Ryoku-dev/ryoku). Built on [NixOS](https://nixos.org), [Hyprland](https://hypr.land), [Quickshell](https://quickshell.org), [pywal](https://github.com/dylanaraps/pywal) and awww; set in [Montserrat](https://github.com/JulietaUla/Montserrat), [EB Garamond](https://github.com/octaviopardo/EBGaramond12), Inter and JetBrains Mono.
+The boot spinner is [spinner_alt](https://github.com/adi1090x/plymouth-themes) by Aditya Shakya (adi1090x); the login screen is [SilentSDDM](https://github.com/uiriansan/SilentSDDM) by uiriansan. The notification cards follow [rosa](https://github.com/fedyaqq34356/rosa). The settings panel and power menu are adapted from [43PR/dotfiles](https://github.com/43PR/dotfiles) (MIT). The way this page presents the system owes a lot to [Ryoku](https://github.com/Ryoku-dev/ryoku). Built on [NixOS](https://nixos.org), [Hyprland](https://hypr.land), [Quickshell](https://quickshell.org), [pywal](https://github.com/dylanaraps/pywal) and awww; set in [Montserrat](https://github.com/JulietaUla/Montserrat), [EB Garamond](https://github.com/octaviopardo/EBGaramond12), Inter and JetBrains Mono.

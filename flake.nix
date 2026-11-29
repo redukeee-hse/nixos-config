@@ -10,9 +10,15 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Login screen theme (modules/desktop/sddm.nix).
+    silent-sddm = {
+      url = "github:uiriansan/SilentSDDM";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, zen-browser }:
+  outputs = { self, nixpkgs, home-manager, zen-browser, silent-sddm }:
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs {
@@ -46,6 +52,7 @@
         modules = [
           ./hosts/example
           (requireLocal "hardware-configuration.nix")
+          silent-sddm.nixosModules.default
           home-manager.nixosModules.home-manager
           {
             home-manager.extraSpecialArgs = { inherit zen-browser settings; };
