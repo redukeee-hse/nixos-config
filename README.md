@@ -38,7 +38,7 @@ NixOS and Hyprland built as one system: a quiet boot, a minimal login and a desk
       <br /><sub><b>Загрузка · Boot.</b> Plymouth, spinner_alt.</sub>
     </td>
     <td width="33%">
-      <a href="docs/screenshots/login.png"><img src="docs/screenshots/login.png" width="100%" alt="Login screen: the wallpaper blurred, a round avatar, the user name and a glass password field; session, language, keyboard and power at the bottom." /></a>
+      <a href="docs/screenshots/login.png"><img src="docs/screenshots/login.png" width="100%" alt="Login screen: the wallpaper blurred, a round avatar, the user name and a glass password field; language, keyboard and power at the bottom." /></a>
       <br /><sub><b>Вход · Login.</b> SilentSDDM поверх обоев.</sub>
     </td>
     <td width="33%">
@@ -80,7 +80,7 @@ NixOS and Hyprland built as one system: a quiet boot, a minimal login and a desk
 | | Что происходит |
 | --- | --- |
 | **Загрузка** | Plymouth показывает `spinner_alt` (тонкое кольцо) с фиксированным масштабом 2x вместо строк лога. |
-| **Вход** | [SilentSDDM](https://github.com/uiriansan/SilentSDDM): часы на размытых текущих обоях, по клавише — аватар, имя и поле пароля, внизу сессия, раскладка, экранная клавиатура и питание. Обои обновляются при каждой смене, без пересборки. |
+| **Вход** | [SilentSDDM](https://github.com/uiriansan/SilentSDDM): часы на размытых текущих обоях, по клавише — аватар, имя и поле пароля, внизу раскладка, экранная клавиатура и питание, клавиши яркости работают ещё до входа. Обои обновляются при каждой смене, без пересборки. |
 
 <a id="the-desktop"></a>
 
@@ -287,7 +287,7 @@ From there everything follows the wallpaper: Hyprland, Waybar, notifications, th
 | | What happens |
 | --- | --- |
 | **Boot** | Plymouth plays `spinner_alt` (a thin ring) at a fixed 2x scale instead of log lines. |
-| **Login** | [SilentSDDM](https://github.com/uiriansan/SilentSDDM): a clock on the blurred current wallpaper; a key brings up the avatar, the name and the password field, with session, layout, on-screen keyboard and power at the bottom. The wallpaper follows every change, no rebuild needed. |
+| **Login** | [SilentSDDM](https://github.com/uiriansan/SilentSDDM): a clock on the blurred current wallpaper; a key brings up the avatar, the name and the password field, with layout, on-screen keyboard and power at the bottom; the brightness keys work before login. The wallpaper follows every change, no rebuild needed. |
 
 ### The desktop
 

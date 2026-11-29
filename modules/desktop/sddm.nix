@@ -15,31 +15,14 @@ let
 
   # SilentSDDM (flake input silent-sddm) with the wallpaper as one of its
   # backgrounds: a link resolved at login, so a new wallpaper needs no rebuild.
-  # Volume and brightness keys before login. Hyprland's own bindings handle
-  # them in the session, so this does nothing while Hyprland runs. Volume
-  # goes to the greeter's PipeWire, or straight to ALSA if it has none.
+  # Brightness keys before login. Hyprland's own bindings handle them in
+  # the session, so this does nothing while Hyprland runs.
   greeterKeys = pkgs.writeShellScript "greeter-keys" ''
     ${pkgs.procps}/bin/pgrep -x Hyprland >/dev/null && exit 0
     case "$1" in
-      bright-up) exec ${pkgs.brightnessctl}/bin/brightnessctl -q set +5% ;;
-      bright-down) exec ${pkgs.brightnessctl}/bin/brightnessctl -q set 5%- ;;
+      up) exec ${pkgs.brightnessctl}/bin/brightnessctl -q set +5% ;;
+      down) exec ${pkgs.brightnessctl}/bin/brightnessctl -q set 5%- ;;
     esac
-    rt=/run/user/$(${pkgs.coreutils}/bin/id -u sddm)
-    if [ -S "$rt/pipewire-0" ]; then
-      w() { ${pkgs.util-linux}/bin/runuser -u sddm -- env XDG_RUNTIME_DIR="$rt" ${pkgs.wireplumber}/bin/wpctl "$@"; }
-      case "$1" in
-        vol-up) w set-volume --limit 1.0 @DEFAULT_AUDIO_SINK@ 5%+; w set-mute @DEFAULT_AUDIO_SINK@ 0 ;;
-        vol-down) w set-volume @DEFAULT_AUDIO_SINK@ 5%- ;;
-        mute) w set-mute @DEFAULT_AUDIO_SINK@ toggle ;;
-      esac
-    else
-      a() { ${pkgs.alsa-utils}/bin/amixer -q set Master "$@"; }
-      case "$1" in
-        vol-up) a 5%+ unmute ;;
-        vol-down) a 5%- ;;
-        mute) a toggle ;;
-      esac
-    fi
   '';
 
   silent = options.programs.silentSDDM.package.default.overrideAttrs (old: {
@@ -66,6 +49,10 @@ in {
       "LockScreen.Date" = {
         font-size = 16;
       };
+      # No session name in the corner: Hyprland is the only session.
+      "LoginScreen.MenuArea.Session" = {
+        display = false;
+      };
       "LockScreen" = {
         background = "wallpaper.jpg";
         blur = 48;
@@ -79,15 +66,15 @@ in {
     };
   };
 
-  # Keycodes: 224/225 brightness down/up, 113 mute, 114/115 volume down/up.
+  # The cursor theme in the system profile too, where SDDM looks for it.
+  environment.systemPackages = [ pkgs.bibata-cursors ];
+
+  # Keycodes 224/225: brightness down/up.
   services.actkbd = {
     enable = true;
     bindings = [
-      { keys = [ 225 ]; events = [ "key" "rep" ]; command = "${greeterKeys} bright-up"; }
-      { keys = [ 224 ]; events = [ "key" "rep" ]; command = "${greeterKeys} bright-down"; }
-      { keys = [ 115 ]; events = [ "key" "rep" ]; command = "${greeterKeys} vol-up"; }
-      { keys = [ 114 ]; events = [ "key" "rep" ]; command = "${greeterKeys} vol-down"; }
-      { keys = [ 113 ]; events = [ "key" ]; command = "${greeterKeys} mute"; }
+      { keys = [ 225 ]; events = [ "key" "rep" ]; command = "${greeterKeys} up"; }
+      { keys = [ 224 ]; events = [ "key" "rep" ]; command = "${greeterKeys} down"; }
     ];
   };
 
@@ -130,6 +117,12 @@ in {
     enable = true;
     wayland.enable = false;
     settings.Users.HideUsers = "root";
+    # The greeter's pointer, the same as in Hyprland (the environment below
+    # alone isn't enough for the Qt 6 greeter).
+    settings.Theme = {
+      CursorTheme = cursorTheme;
+      CursorSize = cursorSize;
+    };
     # The silentSDDM module sets this too (its QML imports and the virtual
     # keyboard); both lists are merged here.
     settings.General.GreeterEnvironment = lib.mkForce (builtins.concatStringsSep "," [
