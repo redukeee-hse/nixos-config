@@ -1,9 +1,8 @@
 { pkgs, ... }:
 let
-  # Rotating dark planet; the SDDM login screen plays the same frames, so
-  # boot and login look like one continuous screen.
-  planetTheme = pkgs.adi1090x-plymouth-themes.override {
-    selected_themes = [ "dark_planet" ];
+  # A thin white ring spinning on black (adi1090x "spinner_alt").
+  splashTheme = pkgs.adi1090x-plymouth-themes.override {
+    selected_themes = [ "spinner_alt" ];
   };
 in
 {
@@ -24,16 +23,16 @@ in
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  # Boot splash: the dark planet on black instead of status lines.
+  # Boot splash: a minimal spinner on black instead of status lines.
   # Tip: add your GPU driver to boot.initrd.kernelModules in
   # local/configuration.nix ("i915" for Intel, "amdgpu" for AMD) so the splash
   # appears at native resolution right away.
   boot.plymouth = {
     enable = true;
-    theme = "dark_planet";
-    themePackages = [ planetTheme ];
-    # Fixed 2x scale: the frames are 467x350, and the login screen draws
-    # them at the same 2x so the planet doesn't jump between the two.
+    theme = "spinner_alt";
+    themePackages = [ splashTheme ];
+    # Fixed 2x scale: the frames are drawn for ~1x screens and would be tiny
+    # on high-DPI panels.
     extraConfig = "DeviceScale=2";
   };
 
