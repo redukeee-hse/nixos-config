@@ -197,7 +197,7 @@ ChatGPT включается и выключается строкой `chatgpt =
 update               # скачать новую версию конфига, собрать и переключиться
 update --no-switch   # только скачать; применить позже командой rebuild
 rebuild              # применить изменения в local/
-scripts/clean.sh     # оставить две последние конфигурации и очистить Nix store
+scripts/clean.sh     # оставить пять последних конфигураций и очистить Nix store
 ```
 
 ### Свои настройки
@@ -402,7 +402,7 @@ ChatGPT is switched with `chatgpt = true;` / `false;` in `local/settings.nix`, t
 update               # download the new config version, build, and switch
 update --no-switch   # only download; apply later with rebuild
 rebuild              # apply your edits to local/
-scripts/clean.sh     # keep the last two generations and clean the Nix store
+scripts/clean.sh     # keep the last five generations and clean the Nix store
 ```
 
 ### Your own settings

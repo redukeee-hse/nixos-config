@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cleans the Nix store: keeps the last two generations of the system,
+# Cleans the Nix store: keeps the last five generations of the system,
 # home-manager and the user profile, deletes the rest and drops the old
 # entries from the GRUB menu. Pinned gcroots are left alone.
 #
@@ -8,7 +8,7 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-KEEP=2
+KEEP=5
 
 step() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
 free() { df -h --output=avail /nix | tail -1 | tr -d ' '; }
