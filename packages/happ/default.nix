@@ -41,11 +41,11 @@ let
 in
 pkgs.stdenv.mkDerivation rec {
   pname = "happ-desktop";
-  version = "4.8.3";
+  version = "4.8.11";
 
   src = pkgs.fetchurl {
     url = "https://github.com/Happ-proxy/happ-desktop/releases/download/${version}/Happ.linux.x64.deb";
-    sha256 = "fGpPZcgdH+u7AKwDbnn7nVGhdFk39tptTV2F6eYt6e0=";
+    sha256 = "dmZHsothpN3EWXC0eTHntWSM9zoXu4zb/5OVeifH/xU=";
   };
 
   nativeBuildInputs = with pkgs; [
