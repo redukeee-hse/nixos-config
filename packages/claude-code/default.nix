@@ -2,9 +2,9 @@
 
 let
   inherit (pkgs) lib;
-  version = "2.1.330";
+  version = "2.1.332";
   # SHA-256 from the official stable manifest:
-  # https://downloads.claude.ai/claude-code-releases/2.1.330/manifest.json
+  # https://downloads.claude.ai/claude-code-releases/2.1.332/manifest.json
 in
 pkgs.stdenvNoCC.mkDerivation {
   pname = "claude-code";
@@ -12,7 +12,7 @@ pkgs.stdenvNoCC.mkDerivation {
 
   src = pkgs.fetchurl {
     url = "https://downloads.claude.ai/claude-code-releases/${version}/linux-x64/claude";
-    hash = "sha256-85DqoIFOahv/dMu0est0y5yJ0wztgJ/gr1rwDHv+jrs=";
+    hash = "sha256-ot8fQbsAJQmSkmQg0AY/ibEny4Gr3ShNvvuAxQ/x0CY=";
   };
 
   dontUnpack = true;

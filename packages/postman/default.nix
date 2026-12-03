@@ -4,7 +4,7 @@
 { path, callPackage, fetchurl, postman }:
 
 let
-  version = "12.39.2";
+  version = "12.39.5";
 in
 (callPackage "${path}/pkgs/by-name/po/postman/linux.nix" {
   pname = "postman";
@@ -12,7 +12,7 @@ in
   src = fetchurl {
     name = "postman-${version}.tar.gz";
     url = "https://dl.pstmn.io/download/version/${version}/linux64";
-    hash = "sha256-bsXgDcwJYdQhxFvVkJ2PPV476aZ7sGQ02e1kDq9sVIQ=";
+    hash = "sha256-4nSJTlTNRJ6DL/5jQcbf8+SFHLrrKNGL6HBc1J/kdDo=";
   };
   passthru = { };
   inherit (postman) meta;
