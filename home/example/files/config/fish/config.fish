@@ -26,22 +26,49 @@ else if test -r ~/.cache/wal/sequences; and set -q WAYLAND_DISPLAY
     command cat ~/.cache/wal/sequences
 end
 
-# Autosuggestions, comments and completion descriptions default to brblack,
-# which pywal often makes a loud colour (blue on a pink palette). Use the
-# foreground tinted with the accent and dimmed toward the background instead.
+# Syntax colours by role, from the pywal palette. fish's defaults name ANSI
+# slots (red for errors, blue for commands...), but pywal fills those slots
+# by brightness, not hue: on a red wallpaper "red" can be dark blue. So the
+# command takes the desktop accent (color4, as Waybar and the rest), the
+# text the foreground, and suggestions a neutral grey between the two.
+function __wal_mix --description 'mix two hex colours: a b t (0 = a, 1 = b)'
+    set -l out
+    for i in 1 3 5
+        set -l x (math 0x(string sub -s $i -l 2 $argv[1]))
+        set -l y (math 0x(string sub -s $i -l 2 $argv[2]))
+        set -a out (printf '%02x' (math -s0 "$x + ($y - $x) * $argv[3]"))
+    end
+    string join '' $out
+end
+
 if test "$TERM_PROGRAM" != vscode; and test -r ~/.cache/wal/colors
     set -l pal (string replace '#' '' < ~/.cache/wal/colors)
-    set -l muted
-    for i in 1 3 5
-        set -l bg (math 0x(string sub -s $i -l 2 $pal[1]))
-        set -l fg (math 0x(string sub -s $i -l 2 $pal[8]))
-        set -l ac (math 0x(string sub -s $i -l 2 $pal[6]))
-        set -a muted (printf '%02x' (math -s0 "(0.7 * $fg + 0.3 * $ac) * 0.5 + $bg * 0.5"))
-    end
-    set muted (string join '' $muted)
+    set -l bg $pal[1]
+    set -l fg $pal[8]
+    set -l accent $pal[5]
+    set -l soft (__wal_mix $accent $fg 0.45)
+    set -l muted (__wal_mix $fg $bg 0.55)
+
+    set -g fish_color_normal $fg
+    set -g fish_color_command $accent
+    set -g fish_color_keyword $accent
+    set -g fish_color_param $fg
+    set -g fish_color_option $soft
+    set -g fish_color_quote $soft
+    set -g fish_color_escape $soft
+    set -g fish_color_redirection $soft
+    set -g fish_color_operator $soft
+    set -g fish_color_end $soft
+    set -g fish_color_error $accent --underline
+    set -g fish_color_valid_path --underline
     set -g fish_color_autosuggestion $muted
     set -g fish_color_comment $muted
+    set -g fish_color_selection --background=(__wal_mix $bg $accent 0.35)
+    set -g fish_color_search_match --background=(__wal_mix $bg $accent 0.35)
+    set -g fish_pager_color_prefix $accent
+    set -g fish_pager_color_completion $fg
     set -g fish_pager_color_description $muted
+    set -g fish_pager_color_progress $muted
 end
 
 # `y` opens yazi and cds into the folder it was left in.
