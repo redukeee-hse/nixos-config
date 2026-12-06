@@ -27,16 +27,24 @@
   environment.localBinInPath = true;
 
   # monitor-hotplug.sh switches to another VT and back to light an external
-  # monitor that Hyprland left dark; chvt alone, no password.
+  # monitor that Hyprland left dark; Quickshell's Hub > System reads RAM speed
+  # via `dmidecode -t memory`. Both are scoped tightly with NOPASSWD.
   security.sudo.extraRules = [{
     users = [ settings.username ];
-    commands = [{
-      command = "/run/current-system/sw/bin/chvt";
-      options = [ "NOPASSWD" ];
-    }];
+    commands = [
+      {
+        command = "/run/current-system/sw/bin/chvt";
+        options = [ "NOPASSWD" ];
+      }
+      {
+        command = "/run/current-system/sw/bin/dmidecode -t memory";
+        options = [ "NOPASSWD" ];
+      }
+    ];
   }];
 
   environment.systemPackages = with pkgs; [
+    dmidecode
     gparted
     hypridle
     hyprlock

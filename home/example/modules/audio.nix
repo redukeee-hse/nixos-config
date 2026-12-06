@@ -14,7 +14,17 @@ lib.mkIf settings.huaweiAudio {
     };
     Service = {
       Type = "oneshot";
-      ExecStart = "${pkgs.alsa-utils}/bin/amixer -c sofhdadsp set Speaker 100% unmute";
+      ExecStart = toString (pkgs.writeShellScript "huawei-speaker-gain" ''
+        # Wait briefly for ALSA/PipeWire to finish exposing the sofhdadsp card
+        # at login so the service does not fail once before succeeding on retry.
+        for _ in $(${pkgs.coreutils}/bin/seq 1 20); do
+          if ${pkgs.alsa-utils}/bin/amixer -c sofhdadsp set Speaker 100% unmute >/dev/null 2>&1; then
+            exit 0
+          fi
+          ${pkgs.coreutils}/bin/sleep 0.5
+        done
+        exec ${pkgs.alsa-utils}/bin/amixer -c sofhdadsp set Speaker 100% unmute
+      '');
       RemainAfterExit = true;
       Restart = "on-failure";
       RestartSec = 2;

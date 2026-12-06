@@ -8,4 +8,12 @@
   # environment.systemPackages = with pkgs; [ gimp ];
   # boot.initrd.kernelModules = [ "amdgpu" ];   # sharp boot splash on AMD
   # boot.loader.grub.useOSProber = lib.mkForce false;
+
+  # Intel laptops (12th+ gen / Iris Xe): hardware video decoding + DPTF thermals.
+  # hardware.graphics = {
+  #   enable = true;
+  #   extraPackages = with pkgs; [ intel-media-driver vpl-gpu-rt ];
+  # };
+  # environment.sessionVariables.LIBVA_DRIVER_NAME = "iHD";
+  # services.thermald.enable = true;
 }

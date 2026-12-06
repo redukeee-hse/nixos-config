@@ -50,5 +50,16 @@ in
 
   # Compressed swap in RAM: under memory pressure pages go to zram first,
   # which is much faster than a disk swap partition.
-  zramSwap.enable = true;
+  zramSwap = {
+    enable = true;
+    algorithm = "zstd";
+  };
+
+  # Tune VM reclaim for zram instead of rotational disk defaults: read single
+  # pages on swap-in (page-cluster=0) and avoid aggressive watermark boosting.
+  boot.kernel.sysctl = {
+    "vm.page-cluster" = 0;
+    "vm.watermark_boost_factor" = 0;
+    "vm.watermark_scale_factor" = 125;
+  };
 }
