@@ -41,11 +41,32 @@ function __wal_mix --description 'mix two hex colours: a b t (0 = a, 1 = b)'
     string join '' $out
 end
 
-if test "$TERM_PROGRAM" != vscode; and test -r ~/.cache/wal/colors
-    set -l pal (string replace '#' '' < ~/.cache/wal/colors)
-    set -l bg $pal[1]
-    set -l fg $pal[8]
-    set -l accent $pal[5]
+function __wal_apply_colors --on-variable __wal_palette_rev
+    test "$TERM_PROGRAM" != vscode; or return
+    set -l bg ''
+    set -l fg ''
+    set -l accent ''
+    # Prefer colors-kitty.conf: apply-palette.sh keeps it dark-themed even in
+    # light mode so translucent terminals stay readable.
+    if test -r ~/.cache/wal/colors-kitty.conf
+        while read -l key val
+            switch $key
+                case background
+                    set bg (string trim -- (string replace '#' '' -- $val))
+                case foreground
+                    set fg (string trim -- (string replace '#' '' -- $val))
+                case color4
+                    set accent (string trim -- (string replace '#' '' -- $val))
+            end
+        end < ~/.cache/wal/colors-kitty.conf
+    else if test -r ~/.cache/wal/colors
+        set -l pal (string replace '#' '' < ~/.cache/wal/colors)
+        set bg $pal[1]
+        set fg $pal[8]
+        set accent $pal[5]
+    end
+    test -n "$bg" -a -n "$fg" -a -n "$accent"; or return
+
     set -l soft (__wal_mix $accent $fg 0.45)
     set -l muted (__wal_mix $fg $bg 0.55)
 
@@ -69,7 +90,9 @@ if test "$TERM_PROGRAM" != vscode; and test -r ~/.cache/wal/colors
     set -g fish_pager_color_completion $fg
     set -g fish_pager_color_description $muted
     set -g fish_pager_color_progress $muted
+    commandline -f repaint 2>/dev/null; or true
 end
+__wal_apply_colors
 
 # `y` opens yazi and cds into the folder it was left in.
 function y

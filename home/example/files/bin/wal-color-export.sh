@@ -96,6 +96,11 @@ for pts in /dev/pts/[0-9]*; do
    ((in_vscode)) || timeout 1 cp "$HOME/.cache/wal/sequences" "$pts" 2>/dev/null &
 done
 
+# Refresh fish syntax colors in already-open terminals (see config.fish).
+if command -v fish >/dev/null 2>&1; then
+   fish -c "set -U __wal_palette_rev $(date +%s%N)" >/dev/null 2>&1 || true
+fi
+
 # VS Code "Wal" theme: readable background and syntax colors from the palette.
 "$HOME/.local/share/custom/bin/vscode-wal-colors.py" || true
 
