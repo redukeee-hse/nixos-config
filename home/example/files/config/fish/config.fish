@@ -41,8 +41,25 @@ function __wal_mix --description 'mix two hex colours: a b t (0 = a, 1 = b)'
     string join '' $out
 end
 
-function __wal_apply_colors --on-variable __wal_palette_rev
+function __wal_apply_colors --on-event fish_prompt
     test "$TERM_PROGRAM" != vscode; or return
+    # Fast path on every prompt: skip recomputing if the palette has not changed.
+    if set -q __wal_applied_rev; and test "$__wal_applied_rev" = "$__wal_palette_rev"
+        return
+    end
+
+    # Primary roles use ANSI slots so already-open idle terminals repaint
+    # immediately when wal-color-export.sh writes ~/.cache/wal/sequences:
+    # `normal` is Kitty's foreground, `blue` is color4 (the desktop accent).
+    set -g fish_color_normal normal
+    set -g fish_color_command blue
+    set -g fish_color_keyword blue
+    set -g fish_color_param normal
+    set -g fish_color_error blue --underline
+    set -g fish_color_valid_path --underline
+    set -g fish_pager_color_prefix blue
+    set -g fish_pager_color_completion normal
+
     set -l bg ''
     set -l fg ''
     set -l accent ''
@@ -70,27 +87,19 @@ function __wal_apply_colors --on-variable __wal_palette_rev
     set -l soft (__wal_mix $accent $fg 0.45)
     set -l muted (__wal_mix $fg $bg 0.55)
 
-    set -g fish_color_normal $fg
-    set -g fish_color_command $accent
-    set -g fish_color_keyword $accent
-    set -g fish_color_param $fg
     set -g fish_color_option $soft
     set -g fish_color_quote $soft
     set -g fish_color_escape $soft
     set -g fish_color_redirection $soft
     set -g fish_color_operator $soft
     set -g fish_color_end $soft
-    set -g fish_color_error $accent --underline
-    set -g fish_color_valid_path --underline
     set -g fish_color_autosuggestion $muted
     set -g fish_color_comment $muted
     set -g fish_color_selection --background=(__wal_mix $bg $accent 0.35)
     set -g fish_color_search_match --background=(__wal_mix $bg $accent 0.35)
-    set -g fish_pager_color_prefix $accent
-    set -g fish_pager_color_completion $fg
     set -g fish_pager_color_description $muted
     set -g fish_pager_color_progress $muted
-    commandline -f repaint 2>/dev/null; or true
+    set -g __wal_applied_rev "$__wal_palette_rev"
 end
 __wal_apply_colors
 
