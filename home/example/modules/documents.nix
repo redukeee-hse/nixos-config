@@ -5,6 +5,8 @@
 {
   home.packages = with pkgs; [
     onlyoffice-desktopeditors # docx/xlsx/pptx and their ODF/legacy counterparts
+    libreoffice # headless/CLI document conversion and fallback office suite
+    pandoc # markdown/docx/pdf/html document converter
     loupe # images
     mpv # video and audio
     file-roller # archives; the CLI tools below are its backends

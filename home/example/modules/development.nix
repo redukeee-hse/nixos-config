@@ -11,6 +11,7 @@ in
     git
     gnumake
     go_1_27
+    (dotnetCorePackages.combinePackages [ dotnet-sdk_8 dotnet-sdk_10 ])
     python312
 
     # Go service tooling, latest releases built with Go 1.27: linters/formatters
