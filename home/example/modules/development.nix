@@ -19,6 +19,12 @@ in
     goTools.oapi-codegen
     goTools.goose
 
+    # Protobuf / gRPC codegen (protoc + buf + Go plugins; go get -tool also works).
+    protobuf
+    buf
+    protoc-gen-go
+    protoc-gen-go-grpc
+
     localPackages.postman
   ];
 }
