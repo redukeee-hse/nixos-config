@@ -48,6 +48,9 @@ in
     "vt.global_cursor_default=0"
   ];
 
+  # Clean /tmp on every boot (stays on NVMe so large builds don't exhaust RAM).
+  boot.tmp.cleanOnBoot = true;
+
   # Compressed swap in RAM: under memory pressure pages go to zram first,
   # which is much faster than a disk swap partition.
   zramSwap = {
