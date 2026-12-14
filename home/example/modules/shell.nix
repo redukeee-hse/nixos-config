@@ -9,6 +9,7 @@
     "kitty/kitty.conf".source = ../files/config/kitty/kitty.conf;
     "fish/config.fish".source = ../files/config/fish/config.fish;
     "fastfetch/config.jsonc".source = ../files/config/fastfetch/config.jsonc;
+    "fastfetch/compact.jsonc".source = ../files/config/fastfetch/compact.jsonc;
     "fastfetch/nixos.png".source = ../files/config/fastfetch/nixos.png;
     "starship.toml".source = ../files/config/starship.toml;
   };

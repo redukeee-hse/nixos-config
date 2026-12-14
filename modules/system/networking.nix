@@ -11,7 +11,7 @@
     "8.8.8.8"
   ];
 
-  networking.firewall.allowedTCPPorts = [ 80 443 22 ];  # HTTP/HTTPS and SSH
+  networking.firewall.allowedTCPPorts = [ 22 ];  # SSH
 
   # AmneziaWG: awg / awg-quick on top of the userspace amneziawg-go, since
   # the kernel module does not build against kernel 7.3 yet. Tunnels are

@@ -100,41 +100,6 @@ def simple(file, latest_fn, url_fn, hash_re=r'(?:hash|sha256) = "([^"]+)"', name
     return update
 
 
-def claude_desktop(check):
-    path = PKGS / "claude-desktop/default.nix"
-    text = path.read_text()
-    old_v = current(text, r'version = "([^"]+)"')
-    index = fetch("https://downloads.claude.ai/claude-desktop/apt/stable/dists/stable/main/binary-amd64/Packages")
-    entries = {}
-    for block in index.split("\n\n"):
-        f = dict(re.findall(r"^(\w+): (.*)$", block, re.M))
-        if "Version" in f:
-            entries[f["Version"]] = f["SHA256"]
-    new_v = max(entries, key=vkey)
-    if vkey(new_v) <= vkey(old_v):
-        return old_v, None
-    if not check:
-        old_h = current(text, r'hash = "([^"]+)"')
-        path.write_text(text.replace(old_v, new_v).replace(old_h, to_sri(entries[new_v])))
-    return old_v, new_v
-
-
-def claude_code(check):
-    path = PKGS / "claude-code/default.nix"
-    text = path.read_text()
-    old_v = current(text, r'version = "([^"]+)"')
-    base = "https://downloads.claude.ai/claude-code-releases"
-    new_v = fetch(f"{base}/stable").strip()
-    if vkey(new_v) <= vkey(old_v):
-        return old_v, None
-    if not check:
-        manifest = json.loads(fetch(f"{base}/{new_v}/manifest.json"))
-        new_h = to_sri(manifest["platforms"]["linux-x64"]["checksum"])
-        old_h = current(text, r'hash = "([^"]+)"')
-        path.write_text(text.replace(old_v, new_v).replace(old_h, new_h))
-    return old_v, new_v
-
-
 def chatgpt(check):
     # The link always serves the latest release, so read the version from the .deb.
     path = PKGS / "chatgpt/default.nix"
@@ -186,8 +151,6 @@ def go_tool(name, repo):
 
 
 UPDATERS = {
-    "claude-desktop": claude_desktop,
-    "claude-code": claude_code,
     "chatgpt": chatgpt,
     "happ": simple(
         "happ/default.nix",

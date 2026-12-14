@@ -12,6 +12,6 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  # Claude Desktop downloads a generic Linux Claude Code binary.
+  # Support dynamically linked binaries installed by development tools.
   programs.nix-ld.enable = true;
 }

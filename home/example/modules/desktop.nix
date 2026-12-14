@@ -26,8 +26,7 @@
     "hypr/hyprland.conf".source = ../files/config/hypr/hyprland.conf;
     "hypr/hypridle.conf".source = ../files/config/hypr/hypridle.conf;
     "hypr/hyprlock.conf".source = ../files/config/hypr/hyprlock.conf;
-    "hypr/orbit-lock.png".source = ../files/config/hypr/orbit-lock.png;
-    # The previous lock screen: hyprlock -c ~/.config/hypr/hyprlock-classic.conf
+    # The default lock screen: hyprlock -c ~/.config/hypr/hyprlock-classic.conf
     "hypr/hyprlock-classic.conf".source = ../files/config/hypr/hyprlock-classic.conf;
     "hyprland/nautilus.conf".source = ../files/config/hyprland/nautilus.conf;
     "hyprland/telegram.conf".source = ../files/config/hyprland/telegram.conf;
@@ -93,8 +92,8 @@
   # SwayNC finds a notification's icon through "<desktop-entry hint>.desktop"
   # or "<app name in lower case>.desktop". Telegram's hint org.telegram.desktop
   # loses its ".desktop" part in SwayNC (it looks for org.telegram.desktop
-  # without the trailing ".desktop" twice), and Claude and Zen report names
-  # that match no desktop file, so their cards would show no icon. These hidden
+  # without the trailing ".desktop" twice), and Zen reports a name that
+  # matches no desktop file, so its cards would show no icon. These hidden
   # entries only point those names at the right icons; launchers skip them.
   xdg.desktopEntries = lib.mapAttrs (_: app: {
     inherit (app) name icon exec;
@@ -103,18 +102,14 @@
   }) {
     "org.telegram" = { name = "Telegram"; icon = "org.telegram.desktop"; exec = "Telegram -- %U"; };
     telegram = { name = "Telegram"; icon = "org.telegram.desktop"; exec = "Telegram -- %U"; };
-    claude = { name = "Claude"; icon = "claude-desktop"; exec = "claude-desktop %U"; };
     zen = { name = "Zen Browser"; icon = "zen-browser"; exec = "zen-beta --name zen-beta %U"; };
   };
 
-  # Leftovers of the manual Claude Desktop install and an old Zen handler.
-  # They live in ~/.local/share/applications, shadow the Nix-provided entries
-  # with the same id and point at paths that no longer exist.
+  # Leftover of an old Zen handler. It lives in ~/.local/share/applications,
+  # shadows the Nix-provided entry with the same id and points at a path
+  # that no longer exists.
   home.activation.removeStaleDesktopEntries = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     apps="${config.xdg.dataHome}/applications"
-    run rm -f "$apps/com.anthropic.Claude.desktop" "$apps"/userapp-Zen-*.desktop
-    if [ -L "$HOME/.local/bin/claude-desktop" ] && [ ! -e "$HOME/.local/bin/claude-desktop" ]; then
-      run rm -f "$HOME/.local/bin/claude-desktop"
-    fi
+    run rm -f "$apps"/userapp-Zen-*.desktop
   '';
 }

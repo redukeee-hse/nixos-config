@@ -19,7 +19,7 @@
   };
 
   # Apps that are blocked in Russia and need a VPN to download or use:
-  # Claude Desktop, Claude Code, Spotify, Discord, Notion and Notion Calendar.
+  # Spotify, Discord, Notion and Notion Calendar.
   # Turn on with `update --vpn-apps` (or set true here and run `rebuild`)
   # while your VPN is connected.
   vpnApps = false;

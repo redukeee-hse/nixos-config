@@ -6,7 +6,7 @@
     xwayland.enable = true;
   };
 
-  # Secret Service (libsecret) for Electron apps such as Claude Desktop;
+  # Secret Service (libsecret) for Electron apps;
   # the SDDM login unlocks it.
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.login.enableGnomeKeyring = true;

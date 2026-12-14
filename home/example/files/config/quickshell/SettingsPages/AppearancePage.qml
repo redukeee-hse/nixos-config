@@ -59,9 +59,9 @@ Item {
             }
             HubRow {
                 label: "Lock screen"
-                hint: "Orbit: like the login screen. Classic: the blurred wallpaper with a password field."
+                hint: "Classic shows a password field. Orbit adds a clock and system details."
                 options: [{ value: "orbit", text: "Orbit" }, { value: "classic", text: "Classic" }]
-                current: page.readOr(lockFile, "orbit")
+                current: page.readOr(lockFile, "classic")
                 onPicked: v => page.write("lock-style", v)
             }
             HubRow {

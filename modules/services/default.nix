@@ -5,7 +5,6 @@
     ./docker.nix
     ./happ.nix
     ./observability.nix
-    ./web.nix
     ./virtualisation.nix
   ];
 

@@ -1,6 +1,5 @@
-# Two fonts everywhere: Inter for the interface and text, JetBrains Mono Nerd
-# Font for code and icons. Both cover Latin and Cyrillic. Noto Color Emoji only
-# draws emoji.
+# Inter covers interface text, and JetBrains Mono Nerd Font covers code and
+# icons. Noto Sans CJK and Noto Color Emoji provide fallback glyphs.
 { pkgs, ... }:
 
 {
@@ -17,6 +16,7 @@
     montserrat
     eb-garamond
     nerd-fonts.jetbrains-mono
+    noto-fonts-cjk-sans
     noto-fonts-color-emoji
   ];
 }

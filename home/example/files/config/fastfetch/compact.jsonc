@@ -1,0 +1,4 @@
+{
+  "logo": { "type": "builtin", "source": "nixos_small", "padding": { "right": 3, "top": 1 } },
+  "modules": ["break", "os", "wm", "terminal", "shell", "packages", "uptime", "break", "colors"]
+}

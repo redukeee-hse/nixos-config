@@ -70,6 +70,13 @@ in
     # here with 226/NAMESPACE and breaks TUN mode.
     systemd.tmpfiles.rules = [
       "L+ /var/lib/dbus/machine-id - - - - /etc/machine-id"
+
+      # In TUN mode happd points systemd-resolved at the tunnel's DNS and
+      # reverts that on disconnect, but it looks for resolvectl only in
+      # /usr/bin, /bin, /usr/sbin and /sbin, never in PATH. NixOS keeps nothing
+      # there, so without this link the daemon logs "no resolvectl on this
+      # system" and leaves the system DNS on the physical link.
+      "L+ /usr/bin/resolvectl - - - - ${pkgs.systemd}/bin/resolvectl"
     ];
 
     # Firewall + TUN module for Happ's TUN mode.

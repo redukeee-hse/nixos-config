@@ -23,8 +23,6 @@ in
   # Apps whose downloads or services are blocked in Russia, so a build there
   # needs a VPN. Off by default; see vpnApps in local.example/settings.nix.
   home.packages = lib.optionals settings.vpnApps [
-    localPackages.claude-desktop
-    localPackages.claude-code
     pkgs.spotify
     pkgs.discord
   ] ++ lib.optional (settings.vpnApps && settings.chatgpt) localPackages.chatgpt

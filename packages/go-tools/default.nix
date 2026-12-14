@@ -27,11 +27,11 @@ let
 in
 {
   golangci-lint = bump golangci-lint {
-    version = "2.15.0";
+    version = "2.16.0";
     owner = "golangci";
     repo = "golangci-lint";
-    hash = "sha256-m9PoJHescRuT9DiKsb6LL+lQlc7RKAWDiRyf8pNMffA=";
-    vendorHash = "sha256-gWbhZc/BJwuiwyTMaR1ShEBI1lo0bGLCXsdj5n91baw=";
+    hash = "sha256-MV8BIrJuQ+mmWYJtqPtbE9uoAO6L2aWWUa3YtKSJMRs=";
+    vendorHash = "sha256-WOcX/P3RmGvyDFk7kNF/AcBGQSQRkE+CyCcqaFGNUgc=";
   };
 
   oapi-codegen = bump oapi-codegen {
