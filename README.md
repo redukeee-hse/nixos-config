@@ -18,7 +18,7 @@
   <a href="#install">Install</a> · <a href="docs/guide.md#установка">Русский</a> · <a href="docs/guide.md#install">English</a> · <a href="docs/guide.md#day-to-day">Shortcuts</a>
 </p>
 
-<a href="docs/screenshots/desktop.jpg"><img src="docs/screenshots/desktop.jpg" width="100%" alt="Hyprland with a slim Waybar above a violet thunderstorm and silhouetted trees" /></a>
+<a href="docs/screenshots/desktop.jpg"><img src="docs/screenshots/desktop.jpg" width="100%" alt="An astronaut drifting beside a violet ringed planet under a slim Waybar" /></a>
 
 <table>
   <tr>
@@ -47,7 +47,7 @@
   </tr>
 </table>
 
-<p align="center"><sub>Captured on my laptop at 2520 × 1680. Bring your own wallpapers in <code>~/Wallpapers/Pictures/Dark</code> and <code>Light</code>.</sub></p>
+<p align="center"><sub><a href="docs/wallpapers/orbit.png">Orbit wallpaper · 3840 × 2560 PNG</a> · Screenshots captured at 2520 × 1680.</sub></p>
 
 ## Install
 

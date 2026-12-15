@@ -97,6 +97,8 @@ scripts/clean.sh     # оставить пять последних конфиг
 
 ### Свои настройки
 
+Чтобы повторить оформление со скриншотов, скопируйте [Orbit](wallpapers/orbit.png) в `~/Wallpapers/Pictures/Dark/` и выберите его через `Super+W`. Переключатель обновит палитру Hub, терминала и рамок окон.
+
 Добавьте свои обои в `~/Wallpapers/Pictures/Dark` и `~/Wallpapers/Pictures/Light`. Нажмите `Super+W` для выбора. В Hub → Appearance можно переключить тему, включить док и настроить уведомления. По умолчанию блокировка Classic размывает текущие обои. Orbit добавляет часы и сведения о системе.
 
 Для Huawei MateBook с кодеком SN6140 и тихими динамиками включите `huaweiAudio = true;` в `local/settings.nix`.
@@ -261,6 +263,8 @@ scripts/clean.sh     # keep the last five generations and clean the Nix store
 ```
 
 ### Your own settings
+
+To match the screenshots, copy [Orbit](wallpapers/orbit.png) into `~/Wallpapers/Pictures/Dark/` and select it with `Super+W`. The picker updates the colours in Hub, the terminal and window borders.
 
 Put wallpapers in `~/Wallpapers/Pictures/Dark` and `~/Wallpapers/Pictures/Light`. Press `Super+W` to choose one. Open Hub → Appearance for theme, dock and notification settings. The default Classic lock screen blurs the wallpaper. Orbit adds a clock and system details.
 
