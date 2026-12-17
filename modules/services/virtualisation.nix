@@ -10,6 +10,9 @@
     onBoot = "ignore";
   };
   systemd.services.libvirtd.wantedBy = lib.mkForce [ ];
+  # We only use QEMU/KVM; drop cloud-hypervisor from virtchd so nixpkgs'
+  # insecure cloud-hypervisor-53.1 (GHSA-v7p5-939x-236r) does not block builds.
+  systemd.services.virtchd.path = lib.mkForce [ ];
 
   programs.virt-manager.enable = true;
   users.users.${settings.username}.extraGroups = [ "libvirtd" ];
