@@ -28,4 +28,8 @@ in
 
     localPackages.postman
   ];
+
+  # Stable include path for IDE protobuf plugins (e.g. Tooltitude in VS Code),
+  # since NixOS has no /usr/include and the store path changes on updates.
+  home.file.".local/include/google".source = "${pkgs.protobuf}/include/google";
 }
