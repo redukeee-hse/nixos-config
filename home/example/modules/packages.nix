@@ -97,4 +97,13 @@ in
     # Adwaita-dark for GTK3 apps; GTK3 only ships the light Adwaita built in.
     gnome-themes-extra
   ]);
+
+  # Screen and microphone recording (Wayland PipeWire portal + VA-API).
+  programs.obs-studio = {
+    enable = true;
+    plugins = with pkgs.obs-studio-plugins; [
+      obs-pipewire-audio-capture
+      obs-vaapi
+    ];
+  };
 }
