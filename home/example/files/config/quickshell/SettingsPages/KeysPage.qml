@@ -8,15 +8,14 @@ Item {
     readonly property var groups: [
         { g: "Launch", items: [
             ["Super Space", "Launcher: apps, calculator, files, emoji, windows (Ctrl+Tab)"],
-            ["Super Enter", "Terminal (kitty)"],
-            ["Super Q", "Floating terminal with fastfetch"],
+            ["Super Tab", "Terminal (kitty)"],
             ["Super B", "Browser"],
             ["Super F", "Files"],
-            ["Super V", "VS Code"],
+            ["Super Z", "Zed"],
             ["Super Y", "Spotify"]
         ] },
         { g: "Desktop", items: [
-            ["Super , / Super I", "Hub"],
+            ["Super I", "Hub"],
             ["Super N", "Notifications"],
             ["Super W", "Wallpapers"],
             ["Super Shift Space", "Light / dark"],
