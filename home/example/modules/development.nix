@@ -26,6 +26,15 @@ in
     protoc-gen-go
     protoc-gen-go-grpc
 
+    # Database, container, API, Python, git-diff, and load-testing tools.
+    pgcli
+    dbeaver-bin
+    lazydocker
+    yaak
+    uv
+    delta
+    oha
+
     localPackages.postman
   ];
 
