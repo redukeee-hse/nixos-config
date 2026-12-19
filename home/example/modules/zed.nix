@@ -71,6 +71,7 @@
         provider = "copilot";
         mode = "eager";
       };
+      show_edit_predictions = true;
 
       # Follows the system light/dark mode toggled by theme-mode.sh
       # (Super+Shift+Space) via xdg-desktop-portal color-scheme.
@@ -113,10 +114,7 @@
         background_coloring = "disabled";
       };
       inlay_hints = {
-        enabled = true;
-        show_type_hints = true;
-        show_parameter_hints = true;
-        show_other_hints = true;
+        enabled = false;
       };
 
       languages = {
@@ -143,7 +141,7 @@
           initialization_options = {
             staticcheck = true;
             gofumpt = true;
-            usePlaceholders = true;
+            usePlaceholders = false;
             completeUnimported = true;
             semanticTokens = true;
             analyses = {
@@ -152,15 +150,6 @@
               shadow = true;
               unusedwrite = true;
               useany = true;
-            };
-            hints = {
-              assignVariableTypes = true;
-              compositeLiteralFields = true;
-              compositeLiteralTypes = true;
-              constantValues = true;
-              functionTypeParameters = true;
-              parameterNames = true;
-              rangeVariableTypes = true;
             };
           };
         };
