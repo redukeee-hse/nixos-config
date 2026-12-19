@@ -97,7 +97,7 @@ Item {
                 current: page.profile
                 onPicked: v => {
                     page.profile = v
-                    Quickshell.execDetached(["sh", "-c", "powerprofilesctl set \"$1\"; pkill -RTMIN+8 waybar", "sh", v])
+                    Quickshell.execDetached([Quickshell.env("HOME") + "/.local/share/custom/bin/power-profile.sh", "set", v])
                 }
             }
             HubRow {
