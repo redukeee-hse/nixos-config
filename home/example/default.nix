@@ -13,6 +13,7 @@
     ./modules/scripts.nix
     ./modules/shell.nix
     ./modules/xdg.nix
+    ./modules/zed.nix
   ];
 
   home.username = settings.username;
