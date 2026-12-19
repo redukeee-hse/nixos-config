@@ -4,8 +4,6 @@
   home.file.".bashrc".source = ../files/home/bashrc;
 
   xdg.configFile = {
-    # Kitty is the terminal now; the Alacritty config stays for a quick way back.
-    "alacritty/alacritty.toml".source = ../files/config/alacritty/alacritty.toml;
     "kitty/kitty.conf".source = ../files/config/kitty/kitty.conf;
     "fish/config.fish".source = ../files/config/fish/config.fish;
     "fastfetch/config.jsonc".source = ../files/config/fastfetch/config.jsonc;

@@ -28,7 +28,6 @@ in
   ] ++ lib.optional (settings.vpnApps && settings.chatgpt) localPackages.chatgpt
   ++ (with pkgs; [
     # Desktop and launchers
-    alacritty
     kitty
     github-desktop
     nautilus
@@ -40,7 +39,6 @@ in
     libqalculate
     waybar
     eww
-    mission-center
     quickshell
 
     # Shell and terminal tools
@@ -51,11 +49,10 @@ in
     bat
     fzf
     zoxide
-    yazi
-    lazygit
-    btop
     starship
     trash-cli
+    dust
+    czkawka
     # pactl for audio-by-screen.sh (moves streams to the screen's speakers);
     # only the client, PipeWire stays the server.
     pulseaudio
@@ -87,10 +84,6 @@ in
     (tesseract.override { enableLanguages = [ "eng" "rus" ]; })
     zbar
     wf-recorder
-
-    # Offline voice typing (dictate.sh, Super+Alt+D)
-    whisper-cpp
-    wtype
 
     # Appearance
     bibata-cursors

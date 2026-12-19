@@ -45,7 +45,6 @@
 
   environment.systemPackages = with pkgs; [
     dmidecode
-    gparted
     hypridle
     hyprlock
     xdg-desktop-portal-hyprland

@@ -17,7 +17,6 @@ alias ll 'eza -l --icons=auto --git --group-directories-first'
 alias la 'eza -la --icons=auto --git --group-directories-first'
 alias tree 'eza --tree --icons=auto'
 alias cat 'bat --paging=never --style=plain'
-alias lg 'lazygit'
 
 # VS Code terminals follow the editor theme; others get the pywal palette.
 if test "$TERM_PROGRAM" = vscode
@@ -102,16 +101,6 @@ function __wal_apply_colors --on-event fish_prompt
     set -g __wal_applied_rev "$__wal_palette_rev"
 end
 __wal_apply_colors
-
-# `y` opens yazi and cds into the folder it was left in.
-function y
-    set tmp (mktemp -t yazi-cwd.XXXXXX)
-    yazi $argv --cwd-file="$tmp"
-    if read -z cwd < "$tmp"; and test -n "$cwd"; and test "$cwd" != "$PWD"
-        builtin cd -- "$cwd"
-    end
-    command rm -f -- "$tmp"
-end
 
 zoxide init fish --cmd cd | source
 fzf --fish | source
