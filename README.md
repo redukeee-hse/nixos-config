@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **Archived — migrated to Arch Linux.** This NixOS configuration is no longer maintained. The active desktop setup (same Hyprland + Quickshell + Waybar + dynamic `pywal16` theme, now configured in Lua on Arch Linux) lives in **[redukeee-hse/arch-config](https://github.com/redukeee-hse/arch-config)**.
+
 <div align="center">
   <img src="https://raw.githubusercontent.com/redukeee-hse/redukeee-hse/main/orbit.gif" width="230" alt="An astronaut holding a ringed planet" />
   <h3>My NixOS + Hyprland desktop</h3>
